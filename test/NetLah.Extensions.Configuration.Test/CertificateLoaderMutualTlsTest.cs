@@ -14,14 +14,14 @@ public class CertificateLoaderMutualTlsTest
     [Theory]
     [InlineData("development.dummy_ecdh_p384-2021June.pfx", false, true)]
     [InlineData("development.dummy_ecdh_p384-2021June_nopass.pfx", false, false)]
-#if NET5_0_OR_GREATER && !NET10_0
+#if NET5_0_OR_GREATER && !NET10_0_OR_GREATER
     [InlineData("development.dummy_ecdh_p521-2021June.pfx", false, true)]
     [InlineData("development.dummy_ecdh_p521-2021June_nopass.pfx", false, false)]
 #endif
     [InlineData("development.dummy_ecdsa_p384-2024Nov_3ds-sha1.pfx", false, true)]
     [InlineData("development.dummy_ecdsa_p384-2024Nov.pfx", false, true)]
     [InlineData("development.dummy_ecdsa_p384-2024Nov_nopass.pfx", false, false)]
-#if NET5_0_OR_GREATER && !NET10_0
+#if NET5_0_OR_GREATER && !NET10_0_OR_GREATER
     [InlineData("development.dummy_ecdsa_p521-2024Nov.pfx", false, true)]
     [InlineData("development.dummy_ecdsa_p521-2024Nov_nopass.pfx", false, false)]
 #endif
@@ -32,13 +32,13 @@ public class CertificateLoaderMutualTlsTest
 #if NET6_0_OR_GREATER
     [InlineData("development.dummy_ecdh_p384-2021June.pem", true, true)]
     [InlineData("development.dummy_ecdh_p384-2021June_noenc.pem", true, false)]
-#if !NET10_0
+#if !NET10_0_OR_GREATER
     [InlineData("development.dummy_ecdh_p521-2021June.pem", true, true)]
     [InlineData("development.dummy_ecdh_p521-2021June_noenc.pem", true, false)]
 #endif
     [InlineData("development.dummy_ecdsa_p384-2024Nov.pem", true, true)]
     [InlineData("development.dummy_ecdsa_p384-2024Nov_noenc.pem", true, false)]
-#if !NET10_0
+#if !NET10_0_OR_GREATER
     [InlineData("development.dummy_ecdsa_p521-2024Nov.pem", true, true)]
     [InlineData("development.dummy_ecdsa_p521-2024Nov_noenc.pem", true, false)]
 #endif
