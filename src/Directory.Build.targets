@@ -40,6 +40,7 @@
     <NpgsqlVersion Condition="'$(NpgsqlVersion)' == '' And '$(NET_3_1_LESS_OR_STD)' == true">4.1.2</NpgsqlVersion>
     <!--<NpgsqlVersion Condition="'$(NpgsqlVersion)' == '' And '$(NET_10_0_UP)' == true">9.0.1</NpgsqlVersion>-->
     <!--  Microsoft.Graph.Core@2.0.0 -> System.Text.Json@5.0.2 -->
+    <SourceLinkVersion Condition="'$(SourceLinkVersion)' == '' And '$(NET_10_0)' == true">10.*</SourceLinkVersion>
     <SystemTextJsonVersion Condition="'$(NET_5_0_LESS_OR_STD)' == true">5.0.2</SystemTextJsonVersion>
     <SystemTextJsonVersion Condition="'$(NET_6_0)' == true">6.0.0</SystemTextJsonVersion>
     <SystemTextJsonVersion Condition="'$(NET_7_0)' == true">7.0.2</SystemTextJsonVersion>
@@ -51,7 +52,8 @@
     <SerilogVersion Condition="'$(NET_8_0)' == true">8.0.0</SerilogVersion>
     <SerilogVersion Condition="'$(NET_9_0)' == true">9.0.0</SerilogVersion>
     <SerilogVersion Condition="'$(NET_10_0)' == true">10.0.0</SerilogVersion>
-    <SerilogVersion Condition="'$(SerilogVersion)' == ''">10.0.0</SerilogVersion>
+    <SerilogVersion Condition="'$(NET_11_0)' == true">11.0.0</SerilogVersion>
+    <SerilogVersion Condition="'$(SerilogVersion)' == ''">11.0.0</SerilogVersion>
   </PropertyGroup>
 
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
@@ -75,7 +77,7 @@
     <PackageReference Update="Testing.Dynamic.Json" Version="1.0.0" />
 
     <!--serilog-->
-    <PackageReference Update="Serilog" Version="4.3.0" />
+    <PackageReference Update="Serilog" Version="4.4.0" />
     <PackageReference Update="Serilog.Enrichers.CorrelationId" Version="3.0.0" />
     <PackageReference Update="Serilog.Enrichers.Environment" Version="2.2.0" />
     <PackageReference Update="Serilog.Enrichers.Thread" Version="3.1.0" />
@@ -129,6 +131,10 @@
 
   </ItemGroup>
 
+  <ItemGroup Condition="'$(NET_10_0)' == true">
+    <PackageReference Update="Serilog" Version="4.3.0" />
+  </ItemGroup>
+  
   <ItemGroup Condition="'$(NET_9_0)' == true">
     <PackageReference Update="Serilog" Version="4.2.0" />
     <PackageReference Update="Serilog.Formatting.Compact" Version="3.0.0" />

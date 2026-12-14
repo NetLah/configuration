@@ -13,8 +13,7 @@
     <FrameworkVersion Condition="'$(NET_5_0)' == true Or '$(NET_STD_2_X)' == true">6.*</FrameworkVersion>
     <FrameworkVersion Condition="'$(NET_6_0)' == true Or '$(NET_7_0)' == true">8.*</FrameworkVersion>
     <FrameworkVersion Condition="'$(NET_9_0)' == true Or '$(NET_8_0)' == true">10.*</FrameworkVersion>
-    <FrameworkVersion Condition="'$(NET_10_0)' == true">10.*</FrameworkVersion>
-    <FrameworkVersion Condition="'$(NET_11_0)' == true">11.*</FrameworkVersion>
+    <FrameworkVersion Condition="'$(NET_10_0)' == true Or '$(NET_11_0)' == true">11.*</FrameworkVersion>
     <FrameworkVersion Condition="'$(NET_12_0)' == true">12.*-*</FrameworkVersion>
     <FrameworkVersion Condition="'$(FrameworkVersion)' == ''">$(LatestDevFrameworkVersion)</FrameworkVersion>
   </PropertyGroup>
@@ -54,20 +53,24 @@
     <MicrosoftIdentityModelVersion Condition="'$(MicrosoftIdentityModelVersion)' == '' And '$(NET_7_0_LESS)' == true">8.18.*</MicrosoftIdentityModelVersion>
     <MicrosoftIdentityModelVersion Condition="'$(MicrosoftIdentityModelVersion)' == ''">8.*</MicrosoftIdentityModelVersion>
     <NpgsqlVersion Condition="'$(NpgsqlVersion)' == '' And '$(NET_3_1_LESS_OR_STD)' == true">4.*</NpgsqlVersion>
-    <NpgsqlVersion Condition="'$(NpgsqlVersion)' == '' And '$(NET_11_0)' == true">10.*</NpgsqlVersion>
+    <!-- <NpgsqlVersion Condition="'$(NpgsqlVersion)' == '' And '$(NET_12_0)' == true">11.*</NpgsqlVersion> -->
     <NpgsqlVersion Condition="'$(NpgsqlVersion)' == ''">$(EFCoreFrameworkVersion)</NpgsqlVersion>
     <NuGetPackageVersion Condition="'$(NuGetPackageVersion)' == ''">6.*</NuGetPackageVersion>
     <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == '' And '$(NET_5_0_LESS)' == true">6.*</SystemTextJsonVersion>
     <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == '' And ('$(NET_6_0)' == true Or '$(NET_7_0)' == true)">8.*</SystemTextJsonVersion>
-    <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == ''">$(FrameworkVersion)</SystemTextJsonVersion>
+    <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == '' And ('$(NET_8_0)' == true Or '$(NET_9_0)' == true Or '$(NET_STD_2_X)' == true)">$(FrameworkVersion)</SystemTextJsonVersion>
     <!-- Swashbuckle.AspNetCore@6.3.2 reference to Microsoft.Extensions.ApiDescription.Server@6.0.5 by mistake -->
     <SwashbuckleVersion Condition="'$(SwashbuckleVersion)' == '' And '$(NET_5_0_LESS)' == true">6.3.1</SwashbuckleVersion>
     <!--<SwashbuckleVersion Condition="'$(SwashbuckleVersion)' == '' And '$(NET_6_0_UP)' == true">6.7.*</SwashbuckleVersion>-->
     <SwashbuckleVersion Condition="'$(SwashbuckleVersion)' == ''">6.*</SwashbuckleVersion>
+    <SourceLinkVersion Condition="'$(SourceLinkVersion)' == '' And '$(NET_9_0_LESS_OR_STD)' == true">8.*</SourceLinkVersion>
+    <!--<SourceLinkVersion Condition="'$(SourceLinkVersion)' == '' And '$(NET_10_0)' == true">10.*</SourceLinkVersion>-->
+    <SourceLinkVersion Condition="'$(SourceLinkVersion)' == ''">11.*</SourceLinkVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(SerilogVersion)' == ''">
-    <SerilogVersion Condition="'$(NET_8_0_UP)' == true">10.*</SerilogVersion>
+    <SerilogVersion Condition="'$(NET_9_0)' == true Or '$(NET_8_0)' == true">10.*</SerilogVersion>
+    <SerilogVersion Condition="'$(NET_10_0_UP)' == true">11.*</SerilogVersion>
     <SerilogVersion Condition="'$(SerilogVersion)' == ''">8.*</SerilogVersion>
   </PropertyGroup>
 
@@ -76,8 +79,8 @@
     <PackageReference Update="Bullseye" Version="6.*" />
     <PackageReference Include="MinVer" Version="8.*" PrivateAssets="All" />
     <PackageReference Include="NetLah.AssemblyInfo.BuildDate.Target" Version="1.*" PrivateAssets="All" Condition="'$(ExcludeAssemblyBuildDate)' != true And '$(ExcludeAssemblyBuildTime)' != true" />
-    <PackageReference Update="Microsoft.SourceLink.Gitea" Version="11.*" PrivateAssets="All" />
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.*" PrivateAssets="All" />
+    <PackageReference Update="Microsoft.SourceLink.Gitea" Version="$(SourceLinkVersion)" PrivateAssets="All" />
+    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="$(SourceLinkVersion)" PrivateAssets="All" />
     <PackageReference Update="SimpleExec" Version="13.*" />
 
     <!--the helpers -->
@@ -257,7 +260,7 @@
     <PackageReference Update="System.Formats.Asn1" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.IO.Hashing" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.IO.Pipelines" Version="$(FrameworkVersion)" />
-    <PackageReference Update="System.Memory.Data" Version="$(SystemTextJsonVersion)" />
+    <PackageReference Update="System.Memory.Data" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Net.Http.Json" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Reflection.Metadata" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Reflection.Metadata" Version="1.*" Condition="'$(NET_3_1_LESS_OR_STD)' == true" />
@@ -271,7 +274,7 @@
     <PackageReference Update="System.Text.Encoding.CodePages" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Text.Encodings.Web" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Text.Json" Version="$(SystemTextJsonVersion)" Condition="'$(NET_9_0_LESS_OR_STD)' == true" />
-    <PackageReference Update="System.Threading.Channels" Version="$(SystemTextJsonVersion)" />
+    <PackageReference Update="System.Threading.Channels" Version="$(FrameworkVersion)" />
     <PackageReference Update="System.Windows.Extensions" Version="$(FrameworkVersion)" />
 
     <!-- .NET 8.0 -->
@@ -323,7 +326,7 @@
     <PackageReference Update="Npgsql" Version="$(NpgsqlVersion)" />
     <PackageReference Update="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEFCoreFrameworkVersion)" />
     <PackageReference Update="EFCore.NamingConventions" Version="$(EFCoreFrameworkVersion)" />
-    <PackageReference Update="Tec.EFCore.NamingConventions" Version="11.*-*" />
+    <!--<PackageReference Update="Tec.EFCore.NamingConventions" Version="11.*-*" />-->
 
     <!--identityserver4 -->
     <!--<PackageReference Update="IdentityModel" Version="7.*" Condition="'$(NET_7_0_LESS_OR_STD)' == true" />-->
